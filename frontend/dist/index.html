@@ -23,12 +23,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ev插件</title>
+      <!-- ElasticView插件系统微前端路径配置脚本 -->
+      <!-- 从qiankun微前端框架注入的公共路径中提取动态基础路径 -->
+      <!-- 这个脚本确保插件资源可以在ElasticView系统中正确加载 -->
       <script>
           window.__dynamic_base__ = window.proxy.__INJECTED_PUBLIC_PATH_BY_QIANKUN__.substring(0,window.proxy.__INJECTED_PUBLIC_PATH_BY_QIANKUN__.length-1)
       </script>
-    <script crossorigin="">import(window.__dynamic_base__+'/assets/index-96837449.js').finally(() => {
+    <script crossorigin="">import(window.__dynamic_base__+'/assets/index-526bf3f3.js').finally(() => {
             
-    const qiankunLifeCycle = window.moudleQiankunAppLifeCycles && window.moudleQiankunAppLifeCycles['eve-plugin-vue3-template'];
+    const qiankunLifeCycle = window.moudleQiankunAppLifeCycles && window.moudleQiankunAppLifeCycles['ev-json'];
     if (qiankunLifeCycle) {
       window.proxy.vitemount((props) => qiankunLifeCycle.mount(props));
       window.proxy.viteunmount((props) => qiankunLifeCycle.unmount(props));
@@ -65,7 +68,10 @@ document.getElementsByTagName(item.parentTagName)[0].appendChild(childNode);
 </head>
 
   <body>
+    <!-- Vue应用挂载点 - ElasticView插件前端应用的根容器 -->
     <div id="app"></div>
+    <!-- 模块化脚本入口 - 加载Vue应用主入口文件 -->
+    <!-- 开发环境下指向src/main.ts，生产环境下由Vite构建工具处理 -->
     
   
 
@@ -82,8 +88,8 @@ document.getElementsByTagName(item.parentTagName)[0].appendChild(childNode);
   const update = createDeffer('update');
 
   ;(global => {
-    global.qiankunName = 'eve-plugin-vue3-template';
-    global['eve-plugin-vue3-template'] = {
+    global.qiankunName = 'ev-json';
+    global['ev-json'] = {
       bootstrap,
       mount,
       unmount,

@@ -11,24 +11,15 @@ export const routes = [
     component: ()=>import("@/layouts/Layout.vue"), // 懒加载默认布局组件，提供统一的页面结构
     // 子路由配置 - 插件的具体功能页面
     children: [
+
       {
-        // HelloWorld页面路由 - ElasticSearch连接测试功能
-        path: 'hello-world',                               // 路由路径，对应plugin.json中的frontend_routes配置
-        component: ()=>import('@/views/helloworld/index.vue'), // 懒加载HelloWorld页面组件
-        name: 'hello-world',                               // 路由名称，用于编程式导航
+        // JSON编辑器页面路由 - JSON处理和转换功能
+        path: 'json-editor',                               // 路由路径，对应plugin.json中的frontend_routes配置
+        component: ()=>import('@/views/json-editor/JsonEditor.vue'), // 懒加载JSON编辑器页面组件
+        name: 'json-editor',                               // 路由名称，用于编程式导航
         meta: {
-          title: '访问es',      // 页面标题，在ElasticView系统的导航菜单中显示
-          icon: 'el-icon-coin'  // 页面图标，使用Element Plus图标
-        }
-      },
-      {
-        // 数据库测试页面路由 - 插件数据存储功能演示
-        path: 'db-test',                                   // 路由路径，对应plugin.json中的frontend_routes配置
-        component: ()=>import('@/views/db_test/DbTest.vue'), // 懒加载数据库测试页面组件
-        name: 'db-test',                                   // 路由名称，用于编程式导航
-        meta: {
-          title: '操作数据库',   // 页面标题，展示插件的数据库操作能力
-          icon: 'el-icon-coin'  // 页面图标，使用Element Plus图标
+          title: 'JSON编辑器',   // 页面标题，展示JSON编辑和转换功能
+          icon: 'el-icon-document' // 页面图标，使用文档图标
         }
       },
     ]

@@ -4,11 +4,10 @@ package main
 import (
 	"context"
 	"embed"
-	_ "embed"                   // 匿名导入，用于支持embed功能
-	"ev-plugin/backend/migrate" // 导入数据库迁移相关模块
-	"ev-plugin/backend/router"  // 导入路由相关模块
-	"ev-plugin/frontend"        // 导入前端相关模块
-	"flag"                      // 导入命令行参数解析包
+	_ "embed"                  // 匿名导入，用于支持embed功能
+	"ev-plugin/backend/router" // 导入路由相关模块
+	"ev-plugin/frontend"       // 导入前端相关模块
+	"flag"                     // 导入命令行参数解析包
 
 	"github.com/1340691923/eve-plugin-sdk-go/backend/plugin_server" // 导入Eve插件服务器SDK
 	"github.com/1340691923/eve-plugin-sdk-go/build"                 // 导入构建相关工具
@@ -43,9 +42,7 @@ func main() {
 			// 这里可以添加插件启动后需要执行的初始化逻辑
 		},
 		// 数据库迁移配置
-		Migration: &build.Gormigrate{Migrations: []*build.Migration{
-			migrate.V0_0_1(), // 执行版本0.0.1的数据库迁移
-		}}, // 数据版本迁移管理
+		Migration: &build.Gormigrate{Migrations: []*build.Migration{}}, // 数据版本迁移管理
 		// 注册路由处理器
 		RegisterRoutes: router.NewRouter, // 注册插件的http接口路由配置
 	})
